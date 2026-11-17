@@ -1,4 +1,5 @@
 import '@fontsource-variable/cairo';
+import '@fontsource-variable/inter'; // numerals only: OTP timer, masked phone, password dots
 import '../globals.css';
 import type { Metadata } from 'next';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
