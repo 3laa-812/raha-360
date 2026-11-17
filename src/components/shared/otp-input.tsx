@@ -11,7 +11,7 @@ interface Props {
   invalid?: boolean;
 }
 
-/** Digit boxes with auto-advance, backspace and paste. Always left-to-right, even in Arabic. */
+/** 56px digit boxes (Figma 405:1624) with auto-advance, backspace and paste. Always left-to-right. */
 export function OtpInput({ length, value, onChange, label, invalid }: Props) {
   const refs = useRef<(HTMLInputElement | null)[]>([]);
   const focus = (i: number) => refs.current[Math.max(0, Math.min(length - 1, i))]?.focus();
@@ -47,7 +47,7 @@ export function OtpInput({ length, value, onChange, label, invalid }: Props) {
       role="group"
       aria-label={label}
       dir="ltr"
-      className="flex justify-center gap-2.5"
+      className="flex justify-center gap-2"
       onPaste={handlePaste}
     >
       {Array.from({ length }, (_, i) => (
@@ -66,8 +66,10 @@ export function OtpInput({ length, value, onChange, label, invalid }: Props) {
           aria-label={`${label} ${i + 1}`}
           aria-invalid={invalid || undefined}
           className={cn(
-            'size-12 rounded-md border bg-surface text-center text-lg font-semibold text-foreground focus-visible:border-primary focus-visible:ring-1 focus-visible:ring-offset-0',
-            invalid ? 'border-danger' : 'border-border',
+            'size-14 rounded-lg border bg-white text-center text-2xl font-semibold text-auth-heading-doctor outline-none focus-visible:ring-1',
+            invalid
+              ? 'border-red-600 focus-visible:border-red-600 focus-visible:ring-red-600/30'
+              : 'border-auth-border-doctor focus-visible:border-auth-primary focus-visible:ring-auth-primary/40',
           )}
         />
       ))}

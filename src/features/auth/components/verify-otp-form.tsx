@@ -1,12 +1,13 @@
 'use client';
 
-import { Mail, Smartphone } from 'lucide-react';
+import { SmartphoneIcon } from '@/components/icons';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { OtpInput } from '@/components/shared/otp-input';
-import { Button } from '@/components/ui/button';
+import { AuthButton } from '@/components/ui/auth-button';
 import { useCountdown } from '@/hooks/use-countdown';
 import { useRouter } from '@/i18n/navigation';
+import { cn } from '@/utils/cn';
 
 export type OtpMethod = 'phone' | 'email';
 
@@ -30,69 +31,81 @@ export function VerifyOtpForm({
   const timer = useCountdown(30);
   const length = LENGTH[method];
   const incomplete = touched && code.length < length;
-  const Icon = method === 'phone' ? Smartphone : Mail;
 
   return (
     <form
       noValidate
-      className="space-y-6 text-center"
       onSubmit={(e) => {
         e.preventDefault();
         setTouched(true);
         if (code.length === length) router.replace(next);
       }}
     >
-      <span
-        aria-hidden
-        className="mx-auto grid size-14 place-items-center rounded-full bg-primary-soft text-primary-text"
-      >
-        <Icon className="size-6" />
-      </span>
-      <header className="space-y-1.5">
-        <h1 className="text-xl font-bold">
+      <header className="flex flex-col items-center gap-2 px-6 pb-4 pt-6 text-center">
+        <span
+          aria-hidden
+          className="grid size-16 place-items-center rounded-full bg-auth-primary/10 text-auth-primary"
+        >
+          <SmartphoneIcon className="h-[27.5px] w-[18.75px]" />
+        </span>
+        <h1 className="pt-4 text-2xl font-bold leading-8 text-auth-heading-doctor">
           {method === 'phone' ? t('phoneTitle') : t('emailTitle')}
         </h1>
-        <p className="text-sm text-foreground-secondary">
+        <p className="flex items-center justify-center gap-1 text-sm leading-[22px] text-auth-secondary">
           {t('sentTo')}{' '}
-          <bdi dir="ltr" className="font-medium text-foreground">
+          <bdi
+            dir="ltr"
+            className={cn(
+              'font-medium',
+              method === 'phone'
+                ? 'font-numeral leading-5 tracking-[-0.14px] text-auth-heading-doctor'
+                : 'text-[#818181]',
+            )}
+          >
             {target}
           </bdi>
         </p>
       </header>
 
-      <OtpInput
-        length={length}
-        value={code}
-        onChange={setCode}
-        label={t('codeLabel')}
-        invalid={incomplete}
-      />
-      {incomplete && (
-        <p role="alert" className="text-xs text-danger">
-          {tv('otpIncomplete')}
-        </p>
-      )}
-
-      <p className="text-sm text-foreground-secondary">
-        {t('didntGet')}{' '}
-        <button
-          type="button"
-          disabled={timer.left > 0}
-          onClick={timer.restart}
-          className="font-medium text-primary-text hover:underline disabled:cursor-not-allowed disabled:text-foreground-muted disabled:no-underline"
-        >
-          {t('resend')}
-        </button>
-        {timer.left > 0 && (
-          <span className="mt-1 block tabular-nums text-foreground-muted" dir="ltr" aria-live="off">
-            {timer.label}
-          </span>
+      <div className="space-y-8 px-6 pb-6 text-center">
+        <OtpInput
+          length={length}
+          value={code}
+          onChange={setCode}
+          label={t('codeLabel')}
+          invalid={incomplete}
+        />
+        {incomplete && (
+          <p role="alert" className="-mt-4 text-[13px] leading-5 text-red-600">
+            {tv('otpIncomplete')}
+          </p>
         )}
-      </p>
 
-      <Button type="submit" size="lg" className="w-full">
-        {t('next')}
-      </Button>
+        <div className="space-y-2">
+          <p className="text-[13px] leading-5 text-auth-secondary">
+            {t('didntGet')}{' '}
+            {/* Figma draws the link blue while the timer runs, so it is aria-disabled, not greyed out */}
+            <button
+              type="button"
+              aria-disabled={timer.left > 0}
+              onClick={() => timer.left === 0 && timer.restart()}
+              className="font-medium text-auth-primary hover:underline aria-disabled:cursor-not-allowed aria-disabled:no-underline"
+            >
+              {t('resend')}
+            </button>
+          </p>
+          {timer.left > 0 && (
+            <p
+              dir="ltr"
+              className="font-numeral text-sm font-medium tabular-nums leading-5 text-auth-placeholder-light"
+            >
+              {timer.label}
+            </p>
+          )}
+        </div>
+
+        <AuthButton variant="otp">{t('next')}</AuthButton>
+      </div>
     </form>
   );
 }
