@@ -90,10 +90,10 @@ Content width inside the card: 561.
 
 ## Acceptance checklist
 
-- [ ] Card is exactly 611px wide with a 4px `#0056AC` top bar
-- [ ] Title is SemiBold 24, badge is a 6px-radius rectangle, not a pill
-- [ ] Labels are Bold 13/18, inputs are 42px high with 16px placeholder text
-- [ ] Border colour is `#C1C6D5` everywhere on this screen
-- [ ] The forgot link sits at the inline-end under the password, SemiBold 13, `#0056AC`
-- [ ] Button is 48px high with a 12px arrow icon and **no** shadow
-- [ ] Footer note is Bold 12 with 0.6px tracking and an info icon
+- [x] Card is exactly 611px wide with a 4px `#0056AC` top bar
+- [x] Title is SemiBold 24, badge is a 6px-radius rectangle, not a pill
+- [x] Labels are Bold 13/18, inputs are 42px high with 16px placeholder text
+- [x] Border colour is `#C1C6D5` everywhere on this screen
+- [x] The forgot link sits at the inline-end under the password, SemiBold 13, `#0056AC`
+- [x] Button is 48px high with a 12px arrow icon and **no** shadow
+- [x] Footer note is Bold 12 with 0.6px tracking and an info icon

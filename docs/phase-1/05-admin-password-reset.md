@@ -105,9 +105,9 @@ The **met state is not designed**. **(derived)**: when a rule is met, its icon b
 
 ## Acceptance checklist
 
-- [ ] Card is 448px wide on the `#F9F9FF` page, no top bar
-- [ ] Title is Bold **32/38.4** with −0.64px tracking
-- [ ] Inputs are 44px high with Inter dots, an eye on the inline-end and no lock icon
-- [ ] Requirements box uses `#F2F3FC` with a half-opacity border and 17px padding
-- [ ] Button is 44px high, Bold 14, with a 13.33px icon
-- [ ] Subtitle reads `لضمان أمن حسابك`
+- [x] Card is 448px wide on the `#F9F9FF` page, no top bar
+- [x] Title is Bold **32/38.4** with −0.64px tracking
+- [x] Inputs are 44px high with Inter dots, an eye on the inline-end and no lock icon
+- [x] Requirements box uses `#F2F3FC` with a half-opacity border and 17px padding
+- [x] Button is 44px high, Bold 14, with a 13.33px icon
+- [x] Subtitle reads `لضمان أمن حسابك`

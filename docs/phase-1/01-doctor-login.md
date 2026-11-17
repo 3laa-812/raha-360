@@ -139,11 +139,11 @@ Export the original SVGs from these nodes rather than substituting library icons
 
 ## Acceptance checklist
 
-- [ ] At 1280 × 1024 the brand panel is 768px wide and the form panel 512px
-- [ ] Gradient is `#086ED7 → #054A8F` at 135.36°
-- [ ] Form container is at most 400px wide with 32px between header, form and footer
-- [ ] Both inputs are 48px high with the filled `#F8F9FC` background
-- [ ] The user icon and lock icon are on the inline-start side, the eye on the inline-end side
-- [ ] Button is 48px high, 18px SemiBold, with the arrow icon and the 1px shadow
-- [ ] Footer shows both lines, including the copyright and terms line
-- [ ] Wordmark reads `Raha 360` in Latin letters on the Arabic page, with the icon beside it
+- [x] At 1280 × 1024 the brand panel is 768px wide and the form panel 512px
+- [x] Gradient is `#086ED7 → #054A8F` at 135.36°
+- [x] Form container is at most 400px wide with 32px between header, form and footer
+- [x] Both inputs are 48px high with the filled `#F8F9FC` background
+- [x] The user icon and lock icon are on the inline-start side, the eye on the inline-end side
+- [x] Button is 48px high, 18px SemiBold, with the arrow icon and the 1px shadow
+- [x] Footer shows both lines, including the copyright and terms line
+- [x] Wordmark reads `Raha 360` in Latin letters on the Arabic page, with the icon beside it

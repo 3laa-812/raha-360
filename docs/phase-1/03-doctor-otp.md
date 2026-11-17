@@ -98,11 +98,11 @@ The only visible difference is the placeholder smartphone icon, which is replace
 
 ## Acceptance checklist
 
-- [ ] Card is exactly 480px wide on the `#F7F8FA` page
-- [ ] Boxes are 56px with 8px gaps; 4 on phone, 5 on email
-- [ ] Both variants use the smartphone icon
-- [ ] Phone value is set in Inter, email value in Cairo `#818181`
-- [ ] Email title reads `تأكيد البريد الالكتروني`
-- [ ] Timer shows `00:30` in Inter `#9CA3AF`, resend link is blue and inactive while it counts
-- [ ] Phone number reads `+20 1** *** **90` left-to-right, without brackets
-- [ ] The Next button has no shadow
+- [x] Card is exactly 480px wide on the `#F7F8FA` page
+- [x] Boxes are 56px with 8px gaps; 4 on phone, 5 on email
+- [x] Both variants use the smartphone icon
+- [x] Phone value is set in Inter, email value in Cairo `#818181`
+- [x] Email title reads `تأكيد البريد الالكتروني`
+- [x] Timer shows `00:30` in Inter `#9CA3AF`, resend link is blue and inactive while it counts
+- [x] Phone number reads `+20 1** *** **90` left-to-right, without brackets
+- [x] The Next button has no shadow

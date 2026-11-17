@@ -82,10 +82,10 @@ This is part of the stock image. Ask design for a clean export.
 
 ## Acceptance checklist
 
-- [ ] Two panels of equal width (640 each at 1280)
-- [ ] The form panel is white, the illustration panel is `#F2F4F6` with the multiplied image
-- [ ] Input fill is white, not `#F8F9FC`
-- [ ] Label is Regular 13/20, not Medium 16
-- [ ] The button has **no** arrow icon and uses the `0 2px 6px` shadow
-- [ ] Back link, title, subtitle and form are aligned to the same edge
-- [ ] Circle, heading and paragraph on the grey panel are centred
+- [x] Two panels of equal width (640 each at 1280)
+- [x] The form panel is white, the illustration panel is `#F2F4F6` with the multiplied image
+- [x] Input fill is white, not `#F8F9FC`
+- [x] Label is Regular 13/20, not Medium 16
+- [x] The button has **no** arrow icon and uses the `0 2px 6px` shadow
+- [x] Back link, title, subtitle and form are aligned to the same edge
+- [x] Circle, heading and paragraph on the grey panel are centred
