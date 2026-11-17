@@ -1,13 +1,13 @@
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Mail } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useForm } from 'react-hook-form';
+import { ArrowIcon, LockIcon, MailIcon } from '@/components/icons';
 import { FormField } from '@/components/shared/form-field';
 import { PasswordInput } from '@/components/shared/password-input';
-import { SubmitButton } from '@/components/shared/submit-button';
-import { Input } from '@/components/ui/input';
+import { AuthButton } from '@/components/ui/auth-button';
+import { TextField } from '@/components/ui/text-field';
 import { Link, useRouter } from '@/i18n/navigation';
 import { useAdminLogin } from '../hooks/use-auth';
 import { adminLoginSchema, type AdminLoginValues } from '../schemas';
@@ -32,35 +32,61 @@ export function AdminLoginForm({ next }: { next: string }) {
       className="space-y-5"
       onSubmit={handleSubmit((v) => login.mutate(v, { onSuccess: () => router.replace(next) }))}
     >
-      <FormField label={t('adminLogin.email')} error={err(errors.email?.message)}>
+      <FormField
+        label={t('adminLogin.email')}
+        labelClassName="text-[13px] font-bold leading-[18px] text-auth-heading-admin"
+        error={err(errors.email?.message)}
+      >
         {(p) => (
-          <Input
+          <TextField
             {...p}
             {...register('email')}
+            variant="admin"
             type="email"
             autoComplete="username"
             placeholder={t('adminLogin.emailPlaceholder')}
-            icon={<Mail className="size-4" />}
+            leading={<MailIcon className="h-[13.33px] w-[16.67px]" />}
           />
         )}
       </FormField>
 
-      <div className="space-y-2">
-        <FormField label={t('adminLogin.password')} error={err(errors.password?.message)}>
+      <div className="space-y-1">
+        <FormField
+          label={t('adminLogin.password')}
+          labelClassName="text-[13px] font-bold leading-[18px] text-auth-heading-admin"
+          error={err(errors.password?.message)}
+        >
           {(p) => (
-            <PasswordInput {...p} {...register('password')} autoComplete="current-password" />
+            <PasswordInput
+              {...p}
+              {...register('password')}
+              variant="admin"
+              autoComplete="current-password"
+              placeholder="••••••••"
+              leading={<LockIcon className="size-[13.33px]" />}
+            />
           )}
         </FormField>
-        <Link
-          href="/admin/forgot-password"
-          className="inline-block text-sm text-primary-text hover:underline"
-        >
-          {t('forgotLink')}
-        </Link>
+        <div className="pt-1 text-end">
+          <Link
+            href="/admin/forgot-password"
+            className="text-[13px] font-semibold leading-[18px] text-auth-accent hover:underline"
+          >
+            {t('forgotLink')}
+          </Link>
+        </div>
       </div>
 
       <FormError error={login.error} />
-      <SubmitButton pending={login.isPending}>{t('submit')}</SubmitButton>
+      <div className="pt-2">
+        <AuthButton
+          variant="admin"
+          pending={login.isPending}
+          icon={<ArrowIcon className="size-3" />}
+        >
+          {t('submit')}
+        </AuthButton>
+      </div>
     </form>
   );
 }
