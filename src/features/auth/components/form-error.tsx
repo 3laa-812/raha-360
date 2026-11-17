@@ -9,7 +9,10 @@ export function FormError({ error }: { error: unknown }) {
   if (!error) return null;
   const code = error instanceof ApiError ? error.code : 'generic';
   return (
-    <p role="alert" className="rounded-md bg-danger-soft px-3 py-2 text-sm text-danger">
+    <p
+      role="alert"
+      className="rounded-lg bg-[#FEF2F2] px-3 py-2 text-sm leading-[22px] text-[#DC2626]"
+    >
       {te.has(code as never) ? te(code as never) : te('generic')}
     </p>
   );
