@@ -45,7 +45,7 @@ export function ForgotPasswordForm({ app }: { app: AppKind }) {
       <div className="space-y-6 text-center" role="status">
         <span
           aria-hidden
-          className="mx-auto grid size-12 place-items-center rounded-full bg-[#D9F7EA] text-[#0B6B4B]"
+          className="mx-auto grid size-12 place-items-center rounded-full bg-[#D9F7EA] text-[#0B6B4B] dark:bg-success-soft dark:text-success"
         >
           <MailCheck className="size-6" />
         </span>

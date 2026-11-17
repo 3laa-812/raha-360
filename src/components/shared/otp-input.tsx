@@ -66,7 +66,7 @@ export function OtpInput({ length, value, onChange, label, invalid }: Props) {
           aria-label={`${label} ${i + 1}`}
           aria-invalid={invalid || undefined}
           className={cn(
-            'size-14 rounded-lg border bg-white text-center text-2xl font-semibold text-auth-heading-doctor outline-none focus-visible:ring-1',
+            'size-14 rounded-lg border bg-white text-center text-2xl font-semibold text-auth-heading-doctor outline-none focus-visible:ring-1 dark:bg-surface',
             invalid
               ? 'border-red-600 focus-visible:border-red-600 focus-visible:ring-red-600/30'
               : 'border-auth-border-doctor focus-visible:border-auth-primary focus-visible:ring-auth-primary/40',

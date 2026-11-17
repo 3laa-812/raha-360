@@ -33,7 +33,11 @@ export function FormField({
       </div>
       {children({ id, invalid: !!error, 'aria-describedby': error ? errorId : undefined })}
       {error && (
-        <p id={errorId} role="alert" className="text-[13px] leading-5 text-[#DC2626]">
+        <p
+          id={errorId}
+          role="alert"
+          className="text-[13px] leading-5 text-[#DC2626] dark:text-danger"
+        >
           {error}
         </p>
       )}

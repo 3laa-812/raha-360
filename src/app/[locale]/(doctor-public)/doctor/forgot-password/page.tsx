@@ -14,7 +14,7 @@ export default async function DoctorForgotPasswordPage({
 
   const illustrationPanel = (
     <div className="relative flex flex-col items-center justify-center p-6 text-center">
-      <div className="mb-6 flex size-20 items-center justify-center rounded-full bg-white shadow-[0_2px_6px_rgba(0,0,0,0.06)]">
+      <div className="mb-6 flex size-20 items-center justify-center rounded-full bg-white shadow-[0_2px_6px_rgba(0,0,0,0.06)] dark:bg-surface">
         <BriefcaseMedicalIcon className="size-[33.33px] text-auth-primary" />
       </div>
       <h2 className="mb-2 text-2xl font-bold leading-8 text-auth-heading-doctor">

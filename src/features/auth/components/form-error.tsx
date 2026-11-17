@@ -11,7 +11,7 @@ export function FormError({ error }: { error: unknown }) {
   return (
     <p
       role="alert"
-      className="rounded-lg bg-[#FEF2F2] px-3 py-2 text-sm leading-[22px] text-[#DC2626]"
+      className="rounded-lg bg-[#FEF2F2] px-3 py-2 text-sm leading-[22px] text-[#DC2626] dark:bg-danger-soft dark:text-danger"
     >
       {te.has(code as never) ? te(code as never) : te('generic')}
     </p>

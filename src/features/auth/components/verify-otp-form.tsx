@@ -59,7 +59,7 @@ export function VerifyOtpForm({
               'font-medium',
               method === 'phone'
                 ? 'font-numeral leading-5 tracking-[-0.14px] text-auth-heading-doctor'
-                : 'text-[#818181]',
+                : 'text-[#818181] dark:text-foreground-muted',
             )}
           >
             {target}

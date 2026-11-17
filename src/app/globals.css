@@ -70,8 +70,8 @@
 
 /*
  * Auth palette: measured from the six Figma auth frames (docs/phase-1/00-design-tokens.md).
- * Scoped under --auth-* so the product-wide brief tokens above stay untouched until D1/D2 are decided.
- * Auth screens are light-only: these values are NOT overridden in .dark.
+ * Scoped under --auth-* so the product-wide brief tokens above stay untouched.
+ * Dark overrides follow immediately in .dark { } below.
  */
 :root {
   --auth-primary: 8 110 215; /* #086ED7 */
@@ -95,6 +95,33 @@
   --auth-bg-reset: 249 249 255; /* #F9F9FF */
   --auth-border-doctor: 229 231 235; /* #E5E7EB */
   --auth-border-admin: 193 198 213; /* #C1C6D5 */
+}
+
+/*
+ * Auth palette — dark mode overrides.
+ * --auth-primary / --auth-primary-hover / --auth-primary-deep / --auth-accent
+ * intentionally keep their light values: brand blue (#086ED7) is legible on
+ * dark surfaces (FAFAFA text on it is 5.4:1) and matches D1 / D2 decisions.
+ * derived: all bg/text/border values below (not in Figma dark mocks).
+ */
+.dark {
+  --auth-heading-doctor: 230 232 235;
+  --auth-heading-admin: 230 232 235;
+  --auth-label: 160 165 175;
+  --auth-secondary: 155 161 170;
+  --auth-placeholder: 130 138 155;
+  --auth-placeholder-light: 100 108 120;
+  --auth-footer: 150 155 165;
+  --auth-logo-bg: 30 60 120; /* derived: deep blue tint for dark */
+  --auth-badge-bg: 147 62 0; /* base colour; used at /20 opacity in dark */
+  --auth-badge-text: 255 176 133; /* lightened #FFB085 for dark */
+  --auth-bg-login: 18 20 25;
+  --auth-bg-otp: 20 22 28;
+  --auth-bg-forgot-panel: 25 28 35;
+  --auth-bg-admin: 20 22 35;
+  --auth-bg-reset: 18 20 30;
+  --auth-border-doctor: 55 60 70;
+  --auth-border-admin: 60 65 80;
 }
 
 @layer base {

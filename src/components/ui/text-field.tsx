@@ -11,11 +11,11 @@ const field = cva(
         doctorFilled:
           'h-12 border-auth-border-doctor bg-auth-bg-login py-[11px] text-sm focus-visible:border-auth-primary focus-visible:ring-auth-primary/40',
         doctorOutline:
-          'h-12 border-auth-border-doctor bg-white py-[11px] text-sm placeholder:text-auth-placeholder-light focus-visible:border-auth-primary focus-visible:ring-auth-primary/40',
+          'h-12 border-auth-border-doctor bg-white dark:bg-surface py-[11px] text-sm placeholder:text-auth-placeholder-light focus-visible:border-auth-primary focus-visible:ring-auth-primary/40',
         admin:
-          'h-[42px] border-auth-border-admin bg-white py-1.5 text-base focus-visible:border-auth-accent focus-visible:ring-auth-accent/40',
+          'h-[42px] border-auth-border-admin bg-white dark:bg-surface py-1.5 text-base focus-visible:border-auth-accent focus-visible:ring-auth-accent/40',
         reset:
-          'h-11 border-auth-border-admin bg-white py-[13.5px] font-numeral text-sm font-medium focus-visible:border-auth-primary focus-visible:ring-auth-primary/40',
+          'h-11 border-auth-border-admin bg-white dark:bg-surface py-[13.5px] font-numeral text-sm font-medium focus-visible:border-auth-primary focus-visible:ring-auth-primary/40',
       },
       invalid: {
         true: 'border-red-600 focus-visible:border-red-600 focus-visible:ring-red-600/30',
