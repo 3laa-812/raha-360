@@ -1,13 +1,14 @@
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
-import { ArrowLeft, ArrowRight, Mail, MailCheck } from 'lucide-react';
+import { MailCheck } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
+import { ArrowBackIcon, MailIcon } from '@/components/icons';
 import { FormField } from '@/components/shared/form-field';
-import { SubmitButton } from '@/components/shared/submit-button';
-import { Input } from '@/components/ui/input';
+import { AuthButton } from '@/components/ui/auth-button';
+import { TextField } from '@/components/ui/text-field';
 import { Link } from '@/i18n/navigation';
 import { isRtl } from '@/i18n/routing';
 import type { AppKind } from '@/types/auth';
@@ -27,64 +28,71 @@ export function ForgotPasswordForm({ app }: { app: AppKind }) {
     formState: { errors },
   } = useForm<ForgotPasswordValues>({ resolver: zodResolver(forgotPasswordSchema) });
 
-  const Back = isRtl(locale) ? ArrowRight : ArrowLeft;
+  const isArabic = isRtl(locale);
   const backLink = (
     <Link
       href={`/${app}/login`}
-      className="inline-flex items-center gap-1.5 text-sm text-foreground-secondary hover:text-foreground"
+      className="inline-flex items-center gap-2 text-[13px] leading-5 text-auth-secondary transition-colors hover:text-auth-heading-doctor"
     >
-      <Back aria-hidden className="size-4" />
-      {t('back')}
+      <ArrowBackIcon className={`size-4 ${!isArabic ? 'rotate-180' : ''}`} />
+      <span>{t('back')}</span>
     </Link>
   );
 
+  // Derived success state (not designed in Figma)
   if (sentTo) {
     return (
       <div className="space-y-6 text-center" role="status">
         <span
           aria-hidden
-          className="mx-auto grid size-12 place-items-center rounded-full bg-success-soft text-success"
+          className="mx-auto grid size-12 place-items-center rounded-full bg-[#D9F7EA] text-[#0B6B4B]"
         >
           <MailCheck className="size-6" />
         </span>
-        <h1 className="text-xl font-bold">{t('sentTitle')}</h1>
-        <p className="text-foreground-secondary">{t('sentText', { email: sentTo })}</p>
-        {backLink}
+        <h1 className="text-2xl font-bold leading-8 text-auth-heading-doctor">{t('sentTitle')}</h1>
+        <p className="text-sm leading-[22px] text-auth-secondary">
+          {t('sentText', { email: sentTo })}
+        </p>
+        <div className="pt-2">{backLink}</div>
       </div>
     );
   }
 
   return (
-    <div className="space-y-8">
-      {backLink}
+    <div className="space-y-8 text-auth-heading-doctor">
+      <div>{backLink}</div>
       <header className="space-y-2">
-        <h1 className="text-2xl font-bold">{t('title')}</h1>
-        <p className="text-foreground-secondary">{t('subtitle')}</p>
+        <h1 className="text-2xl font-bold leading-8 text-auth-heading-doctor">{t('title')}</h1>
+        <p className="text-sm leading-[22px] text-auth-secondary">{t('subtitle')}</p>
       </header>
       <form
         noValidate
-        className="space-y-5"
+        className="space-y-6 pt-2"
         onSubmit={handleSubmit((v) =>
           request.mutate(v.email, { onSuccess: () => setSentTo(v.email) }),
         )}
       >
         <FormField
           label={t('email')}
+          labelClassName="text-[13px] font-normal leading-5 text-auth-label"
           error={errors.email?.message ? tv(errors.email.message as never) : undefined}
         >
           {(p) => (
-            <Input
+            <TextField
               {...p}
               {...register('email')}
+              variant="doctorOutline"
               type="email"
               autoComplete="email"
               placeholder={t('emailPlaceholder')}
-              icon={<Mail className="size-4" />}
+              leading={<MailIcon className="size-4" />}
             />
           )}
         </FormField>
         <FormError error={request.error} />
-        <SubmitButton pending={request.isPending}>{t('submit')}</SubmitButton>
+        <AuthButton variant="forgot" pending={request.isPending}>
+          {t('submit')}
+        </AuthButton>
       </form>
     </div>
   );
