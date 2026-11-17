@@ -1,0 +1,26 @@
+# dependencies
+node_modules
+.pnpm-store
+
+# next.js
+.next/
+out/
+
+# test results
+test-results/
+playwright-report/
+blob-report/
+
+# env files
+.env*.local
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# archives
+*.zip
+
+# os files
+.DS_Store
+*.pem
