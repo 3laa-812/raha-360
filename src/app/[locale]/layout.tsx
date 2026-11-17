@@ -7,6 +7,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import type { ReactNode } from 'react';
 import { Providers } from '@/components/providers';
+import { AppToolbar } from '@/components/shared/app-toolbar';
 import { isRtl, routing } from '@/i18n/routing';
 
 export function generateStaticParams() {
@@ -36,9 +37,12 @@ export default async function LocaleLayout({
 
   return (
     <html lang={locale} dir={isRtl(locale) ? 'rtl' : 'ltr'} suppressHydrationWarning>
-      <body>
+      <body className="min-h-screen bg-canvas text-foreground antialiased selection:bg-primary-soft selection:text-primary-text">
         <NextIntlClientProvider>
-          <Providers>{children}</Providers>
+          <Providers>
+            <AppToolbar />
+            {children}
+          </Providers>
         </NextIntlClientProvider>
       </body>
     </html>
