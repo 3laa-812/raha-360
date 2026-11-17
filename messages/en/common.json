@@ -1,0 +1,37 @@
+{
+  "brand": "Raha 360",
+  "language": {
+    "label": "Language",
+    "switchTo": "العربية"
+  },
+  "theme": {
+    "toggle": "Toggle theme",
+    "light": "Light",
+    "dark": "Dark"
+  },
+  "actions": {
+    "save": "Save changes",
+    "cancel": "Cancel",
+    "search": "Search",
+    "logout": "Log out"
+  },
+  "nav": {
+    "doctor": {
+      "overview": "Overview",
+      "appointments": "Appointments",
+      "patients": "Patients",
+      "consultations": "Consultations",
+      "earnings": "Earnings & reports",
+      "settings": "Settings",
+      "help": "Help"
+    },
+    "admin": {
+      "overview": "Overview",
+      "doctors": "Doctors",
+      "patients": "Patients",
+      "nurses": "Nurses",
+      "finance": "Finance",
+      "team": "Team & permissions"
+    }
+  }
+}

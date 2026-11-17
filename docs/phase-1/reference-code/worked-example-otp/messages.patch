@@ -1,0 +1,12 @@
+diff -u -r a/messages/ar/auth.json b/messages/ar/auth.json
+--- a/messages/ar/auth.json	2026-11-16 19:09:33.135013313 +0000
++++ b/messages/ar/auth.json	2026-11-16 19:09:33.136463533 +0000
+@@ -28,7 +28,7 @@
+   },
+   "verify": {
+     "phoneTitle": "تأكيد رقم الهاتف",
+-    "emailTitle": "تأكيد البريد الإلكتروني",
++    "emailTitle": "تأكيد البريد الالكتروني",
+     "sentTo": "تم إرسال رمز التحقق إلى",
+     "codeLabel": "رمز التحقق",
+     "didntGet": "لم يصلك الرمز؟",

@@ -1,0 +1,37 @@
+{
+  "brand": "راحة 360",
+  "language": {
+    "label": "اللغة",
+    "switchTo": "English"
+  },
+  "theme": {
+    "toggle": "تبديل المظهر",
+    "light": "فاتح",
+    "dark": "داكن"
+  },
+  "actions": {
+    "save": "حفظ التغييرات",
+    "cancel": "إلغاء",
+    "search": "بحث",
+    "logout": "تسجيل الخروج"
+  },
+  "nav": {
+    "doctor": {
+      "overview": "نظرة عامة",
+      "appointments": "المواعيد",
+      "patients": "المرضى",
+      "consultations": "الاستشارات",
+      "earnings": "الأرباح والتقارير",
+      "settings": "الإعدادات",
+      "help": "المساعدة"
+    },
+    "admin": {
+      "overview": "نظرة عامة",
+      "doctors": "الأطباء",
+      "patients": "المرضى",
+      "nurses": "الممرضون",
+      "finance": "المالية",
+      "team": "الفريق والصلاحيات"
+    }
+  }
+}

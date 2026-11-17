@@ -1,0 +1,11 @@
+{
+  "required": "This field is required",
+  "email": "Enter a valid email address",
+  "minLength": "Use at least {min} characters",
+  "phone": "Enter a valid phone number",
+  "nationalId": "Enter a valid national ID",
+  "passwordRules": "Use a password that meets all the requirements",
+  "passwordMismatch": "Passwords don't match",
+  "passwordSame": "Choose a password different from the current one",
+  "otpIncomplete": "Enter the full code"
+}

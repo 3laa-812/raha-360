@@ -1,0 +1,11 @@
+{
+  "generic": "Something went wrong. Try again.",
+  "notFound": "This page doesn't exist.",
+  "forbidden": "You don't have access to this page.",
+  "network": "Can't reach the server. Check your connection.",
+  "invalid_credentials": "Incorrect email or password.",
+  "wrong_current_password": "The current password is incorrect.",
+  "weak_password": "The new password doesn't meet the requirements.",
+  "session_expired": "Your session has expired. Log in again.",
+  "too_many_attempts": "Too many attempts. Try again later."
+}

@@ -1,0 +1,87 @@
+diff -u -r a/src/app/[locale]/layout.tsx b/src/app/[locale]/layout.tsx
+--- a/src/app/[locale]/layout.tsx	2026-11-16 10:26:32.524183070 +0000
++++ b/src/app/[locale]/layout.tsx	2026-11-16 10:26:32.525232521 +0000
+@@ -1,4 +1,5 @@
+ import '@fontsource-variable/cairo';
++import '@fontsource-variable/inter'; // numerals only: OTP timer, masked phone, password dots
+ import '../globals.css';
+ import type { Metadata } from 'next';
+ import { hasLocale, NextIntlClientProvider } from 'next-intl';
+diff -u -r a/src/app/globals.css b/src/app/globals.css
+--- a/src/app/globals.css	2026-11-16 10:26:32.514930752 +0000
++++ b/src/app/globals.css	2026-11-16 10:26:32.515952943 +0000
+@@ -68,6 +68,36 @@
+   color-scheme: dark;
+ }
+ 
++
++/*
++ * Auth palette: measured from the six Figma auth frames (docs/phase-1/00-design-tokens.md).
++ * Scoped under --auth-* so the product-wide brief tokens above stay untouched until D1/D2 are decided.
++ * Auth screens are light-only: these values are NOT overridden in .dark.
++ */
++:root {
++  --auth-primary: 8 110 215; /* #086ED7 */
++  --auth-primary-hover: 7 101 198; /* #0765C6 (derived, ~8% darker) */
++  --auth-primary-deep: 5 74 143; /* #054A8F */
++  --auth-accent: 0 86 172; /* #0056AC admin bar and link */
++  --auth-logo-bg: 214 227 255; /* #D6E3FF */
++  --auth-badge-bg: 255 219 203; /* use with /30 */
++  --auth-badge-text: 147 62 0; /* #933E00 */
++  --auth-heading-doctor: 25 28 30; /* #191C1E */
++  --auth-heading-admin: 25 28 34; /* #191C22 */
++  --auth-label: 65 71 83; /* #414753 */
++  --auth-secondary: 108 114 120; /* #6C7278 */
++  --auth-placeholder: 107 114 128; /* #6B7280 */
++  --auth-placeholder-light: 156 163 175; /* #9CA3AF */
++  --auth-footer: 114 119 132; /* #727784 */
++  --auth-bg-login: 248 249 252; /* #F8F9FC */
++  --auth-bg-otp: 247 248 250; /* #F7F8FA */
++  --auth-bg-forgot-panel: 242 244 246; /* #F2F4F6 */
++  --auth-bg-admin: 242 243 252; /* #F2F3FC */
++  --auth-bg-reset: 249 249 255; /* #F9F9FF */
++  --auth-border-doctor: 229 231 235; /* #E5E7EB */
++  --auth-border-admin: 193 198 213; /* #C1C6D5 */
++}
++
+ @layer base {
+   html {
+     font-family: 'Cairo Variable', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+diff -u -r a/tailwind.config.ts b/tailwind.config.ts
+--- a/tailwind.config.ts	2026-11-16 10:26:32.519506802 +0000
++++ b/tailwind.config.ts	2026-11-16 10:26:32.520425210 +0000
+@@ -25,6 +25,26 @@
+           deep: token('primary-deep'),
+           text: token('primary-text'),
+         },
++        auth: {
++          primary: { DEFAULT: token('auth-primary'), hover: token('auth-primary-hover'), deep: token('auth-primary-deep') },
++          accent: token('auth-accent'),
++          'logo-bg': token('auth-logo-bg'),
++          'badge-bg': token('auth-badge-bg'),
++          'badge-text': token('auth-badge-text'),
++          'heading-doctor': token('auth-heading-doctor'),
++          'heading-admin': token('auth-heading-admin'),
++          label: token('auth-label'),
++          secondary: token('auth-secondary'),
++          placeholder: { DEFAULT: token('auth-placeholder'), light: token('auth-placeholder-light') },
++          footer: token('auth-footer'),
++          'bg-login': token('auth-bg-login'),
++          'bg-otp': token('auth-bg-otp'),
++          'bg-forgot-panel': token('auth-bg-forgot-panel'),
++          'bg-admin': token('auth-bg-admin'),
++          'bg-reset': token('auth-bg-reset'),
++          'border-doctor': token('auth-border-doctor'),
++          'border-admin': token('auth-border-admin'),
++        },
+         success: { DEFAULT: token('success'), soft: token('success-soft') },
+         warning: { DEFAULT: token('warning'), soft: token('warning-soft') },
+         danger: { DEFAULT: token('danger'), soft: token('danger-soft') },
+@@ -37,6 +57,7 @@
+         xl: 'calc(var(--radius) + 8px)',
+       },
+       fontFamily: {
++        numeral: ['"Inter Variable"', 'system-ui', 'sans-serif'],
+         sans: ['"Cairo Variable"', 'system-ui', '-apple-system', '"Segoe UI"', 'Tahoma', 'sans-serif'],
+       },
+       boxShadow: {
