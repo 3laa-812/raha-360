@@ -1,39 +1,45 @@
 'use client';
 
-import { Eye, EyeOff } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { useState, type ComponentProps } from 'react';
-import { cn } from '@/utils/cn';
+import { useState, type ComponentProps, type ReactNode } from 'react';
+import { EyeIcon, EyeOffIcon } from '@/components/icons';
+import { TextField, type TextFieldProps } from '@/components/ui/text-field';
+
+export interface PasswordInputProps extends Omit<ComponentProps<'input'>, 'type'> {
+  variant?: TextFieldProps['variant'];
+  invalid?: boolean;
+  leading?: ReactNode;
+}
 
 export function PasswordInput({
-  className,
+  variant = 'doctorFilled',
   invalid,
+  leading,
+  className,
   ...props
-}: Omit<ComponentProps<'input'>, 'type'> & { invalid?: boolean }) {
+}: PasswordInputProps) {
   const t = useTranslations('auth');
   const [visible, setVisible] = useState(false);
 
   return (
-    <div className="relative">
-      <input
-        type={visible ? 'text' : 'password'}
-        aria-invalid={invalid || undefined}
-        className={cn(
-          'h-11 w-full rounded-md border bg-surface pe-11 ps-3 text-sm text-foreground transition-colors focus-visible:border-primary focus-visible:ring-1 focus-visible:ring-offset-0 disabled:opacity-60',
-          invalid ? 'border-danger' : 'border-border',
-          className,
-        )}
-        {...props}
-      />
-      <button
-        type="button"
-        onClick={() => setVisible((v) => !v)}
-        aria-label={visible ? t('hidePassword') : t('showPassword')}
-        aria-pressed={visible}
-        className="absolute inset-y-0 end-0 flex w-11 items-center justify-center rounded-e-md text-foreground-muted hover:text-foreground"
-      >
-        {visible ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
-      </button>
-    </div>
+    <TextField
+      type={visible ? 'text' : 'password'}
+      variant={variant}
+      invalid={invalid}
+      leading={leading}
+      className={className}
+      trailing={
+        <button
+          type="button"
+          onClick={() => setVisible((v) => !v)}
+          aria-label={visible ? t('hidePassword') : t('showPassword')}
+          aria-pressed={visible}
+          className="flex size-10 items-center justify-center text-auth-placeholder transition-colors hover:text-auth-heading-doctor"
+        >
+          {visible ? <EyeOffIcon className="size-[18px]" /> : <EyeIcon className="size-[18px]" />}
+        </button>
+      }
+      {...props}
+    />
   );
 }
